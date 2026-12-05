@@ -2,9 +2,7 @@
 export async function onRequestPost({ request, env }) {
   try {
     if (!env.GROQ_API_KEY) {
-      return json({
-        error: 'Secret با نام GROQ_API_KEY تنظیم نشده است.'
-      }, 500);
+      return json({ error: 'GROQ_API_KEY تنظیم نشده است.' }, 500);
     }
 
     const incoming = await request.formData();
@@ -15,13 +13,10 @@ export async function onRequestPost({ request, env }) {
     }
 
     if (file.size > 25 * 1024 * 1024) {
-      return json({
-        error: 'حداکثر حجم فایل ۲۵ مگابایت است.'
-      }, 413);
+      return json({ error: 'حداکثر حجم فایل ۲۵ مگابایت است.' }, 413);
     }
 
     const form = new FormData();
-
     form.append('file', file, file.name || 'song.mp3');
     form.append('model', 'whisper-large-v3');
     form.append('language', 'fa');
