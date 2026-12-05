@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10111a">
+<meta name="description" content="تحلیل خودکار ترانه فارسی و سینک اجرای زنده با فایل MP3"><title>Faran | Auto Lyric Sync</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/styles.css">
+</head>
+<body><main class="app-shell">
+<header class="topbar"><div class="brand-mark">F</div><div class="brand-copy"><strong>FARAN</strong><span>AUTO LYRIC SYNC</span></div><span class="version">BETA 1.0</span></header>
+<section class="intro"><p class="eyebrow">MP3 · AI TRANSCRIPTION · LIVE SYNC</p><h1>ترانه رو آپلود کن،<br><em>زمان‌بندی با ما.</em></h1><p class="subhead">فایل آهنگ را بده؛ متن فارسی و زمان شروع و پایان کلمات به‌صورت خودکار استخراج می‌شود.</p></section>
+<section class="panel upload-panel"><div class="section-heading"><div><span class="step">01</span><h2>آپلود آهنگ</h2></div><span id="fileState" class="status-pill idle"><i></i><span>فایلی انتخاب نشده</span></span></div>
+<label class="drop-zone" id="dropZone" for="audioFile"><span class="upload-icon">↑</span><strong>فایل MP3 را انتخاب کن</strong><small>یا فایل را اینجا رها کن · حداکثر ۲۵ مگابایت</small><input id="audioFile" type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/mp4,audio/x-m4a,audio/ogg"></label>
+<div id="fileInfo" class="file-info" hidden><span class="file-symbol">♫</span><div><strong id="fileName">---</strong><small id="fileMeta">---</small></div><button id="removeFile" class="icon-button" type="button" aria-label="حذف فایل">×</button></div>
+<audio id="audioPreview" controls preload="metadata" hidden></audio>
+<div class="upload-actions"><button id="analyzeBtn" class="primary-button" disabled>تحلیل و استخراج خودکار ترانه</button></div>
+<div id="analysisProgress" class="analysis-progress" hidden><div class="progress-track"><div id="analysisFill"></div></div><span id="analysisStatus">در حال آماده‌سازی فایل...</span></div>
+<p class="privacy-note">برای تحلیل، فایل از طریق اتصال امن به سرویس تشخیص گفتار ارسال می‌شود. کلید API داخل مرورگر قرار نمی‌گیرد.</p>
+</section>
+<section class="panel transcript-panel"><div class="section-heading"><div><span class="step">02</span><h2>متن و زمان‌بندی استخراج‌شده</h2></div><span id="wordCount" class="muted">۰ کلمه</span></div>
+<div id="transcriptEmpty" class="empty-state"><strong>هنوز آهنگی تحلیل نشده</strong><span>بعد از آپلود و تحلیل، متن و زمان‌ها اینجا نمایش داده می‌شوند.</span></div>
+<textarea id="transcriptEditor" class="transcript-editor" placeholder="متن استخراج‌شده اینجا قرار می‌گیرد..." hidden></textarea>
+<div id="timingSummary" class="timing-summary" hidden><span id="timingInfo">---</span><button id="rebuildBtn" class="text-button" type="button">اعمال و بازسازی متن</button></div>
+<div id="timedLyrics" class="timed-lyrics" hidden></div>
+<div id="reviewNote" class="review-note" hidden>تشخیص خودکار ممکن است در آواز، کشش هجاها یا صدای سازها اشتباه کند. متن را می‌توانی ویرایش کنی؛ زمان‌ها از تحلیل صوتی می‌آیند و در صورت تغییر متن، تطبیق کلمات نیاز به بازبینی دارد.</div>
+</section>
+<section class="panel live-panel"><div class="section-heading"><div><span class="step">03</span><h2>اجرای زنده با کیبورد</h2></div><span id="liveState" class="status-pill idle"><i></i><span>آماده</span></span></div>
+<p class="subhead compact">آهنگ را از کیبورد پخش کن و هم‌زمان دکمه شروع را بزن. تایم‌لاین از زمان‌های استخراج‌شده جلو می‌رود.</p>
+<div class="offset-row"><label for="offsetSlider">تنظیم اختلاف شروع</label><strong id="offsetValue">۰٫۰۰ ثانیه</strong></div><input id="offsetSlider" type="range" min="-3" max="3" step="0.05" value="0">
+<div class="live-buttons"><button id="liveStart" class="primary-button" disabled>▶ شروع اجرای زنده</button><button id="liveStop" class="secondary-button" disabled>توقف</button><button id="liveReset" class="icon-button" disabled title="از ابتدا">↺</button></div>
+<div class="progress-row"><div class="progress-track"><div id="liveFill"></div></div><span id="liveTime">۰۰:۰۰</span></div>
+<p class="line-hint">برای رفتن به بخش دلخواه، روی همان مصرع بزن. این کار هم تایم‌لاین را جابه‌جا می‌کند.</p>
+</section>
+<section class="panel settings-panel"><div class="section-heading"><div><span class="step">04</span><h2>خروجی و ذخیره</h2></div></div><div class="export-actions"><button id="saveProject" class="secondary-button" disabled>ذخیره پروژه روی گوشی</button><button id="exportJson" class="secondary-button" disabled>خروجی تایم‌لاین JSON</button><label class="secondary-button import-label" for="importProject">بازکردن پروژه ذخیره‌شده<input id="importProject" type="file" accept="application/json,.json"></label></div><p class="privacy-note">پروژه شامل متن و زمان‌بندی است. فایل MP3 برای پخش محلی انتخاب می‌شود و در فایل JSON ذخیره نمی‌شود.</p></section>
+<details class="help-panel"><summary>نکته‌های مهم درباره دقت و راه‌اندازی</summary><p>برای فعال‌شدن تحلیل، باید در Cloudflare Pages یک Secret با نام OPENAI_API_KEY تنظیم شود و فایل Worker همراه پروژه منتشر شود. نسخه فعلی برای فایل‌های حداکثر ۲۵ مگابایت طراحی شده است. آواز همراه ساز ممکن است باعث خطای تشخیص شود؛ قبل از اجرای زنده متن را مرور کن.</p></details>
+<footer>FARAN MUSIC · AUTO TIMECODE ENGINE</footer></main><script src="/app.js"></script></body></html>
